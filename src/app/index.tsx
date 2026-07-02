@@ -18,6 +18,13 @@ export default function App() {
           <Text style={styles.notificationIcon}>🔔</Text>
         </View>
       </View>
+
+      <View style={styles.searchBox}>
+        <Text style={styles.searchIcon}>🔍</Text>
+        <Text style={styles.searchText}>
+          Pesquisar livros, autores, temas...
+        </Text>
+      </View>
     </View>
   );
 }
@@ -28,12 +35,13 @@ const styles = StyleSheet.create({
     backgroundColor: "#FFFFFF",
     padding: 20,
   },
-   header: {
+  header: {
     flexDirection: "row",
     justifyContent: "space-between",
     alignItems: "center",
     marginTop: 40,
     marginBottom: 24,
+  },
   logo: {
     fontSize: 22,
     fontWeight: "900",
@@ -51,7 +59,7 @@ const styles = StyleSheet.create({
     color: "#666666",
     marginTop: 5,
   },
-      notification: {
+  notification: {
     width: 46,
     height: 46,
     borderRadius: 23,
@@ -62,5 +70,25 @@ const styles = StyleSheet.create({
 
   notificationIcon: {
     fontSize: 22,
+  },
+  searchBox: {
+    height: 58,
+    borderWidth: 1.5,
+    borderColor: GREEN,
+    borderRadius: 30,
+    flexDirection: "row",
+    alignItems: "center",
+    paddingHorizontal: 18,
+    marginBottom: 26,
+  },
+
+  searchIcon: {
+    fontSize: 22,
+    marginRight: 10,
+  },
+
+  searchText: {
+    fontSize: 16,
+    color: "#888888",
   },
 });
