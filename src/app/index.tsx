@@ -78,22 +78,22 @@ export default function App() {
           </ScrollView>
 
           <BookCard
-            image="https://cdn-icons-png.flaticon.com/512/2721/2721264.png"
-            title="Lógica de Programação"
+            image="https://m.media-amazon.com/images/P/B08M48DR48.01._SCLZZZZZZZ_SX500_.jpg"
+            title="Algoritimos Funcionais"
             author="Edécio Fernando Iepsen"
             rating="4.8"
           />
 
           <BookCard
-            image="https://cdn-icons-png.flaticon.com/512/4248/4248443.png"
-            title="Banco de Dados"
-            author="Elmasri / Navathe"
+            image="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRMPoKz9slzVS2mN-olTFnZTEvcXIS4F6zHnu2RPdyvWA&s=10"
+            title="Entendendo algoritimos"
+            author="Erich Gamma"
             rating="4.6"
           />
 
           <BookCard
-            image="https://cdn-icons-png.flaticon.com/512/2920/2920349.png"
-            title="Engenharia de Software"
+            image="https://s3.novatec.com.br/capas-ampliadas/capa-ampliada-9788575224854.jpg"
+            title="Linguagem C"
             author="Ian Sommerville"
             rating="4.7"
           />
