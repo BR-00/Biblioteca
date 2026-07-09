@@ -8,8 +8,8 @@ import {
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
-const GREEN = "#00843D";
-const DARK_GREEN = "#006B32";
+const GREEN = "#d7e607";
+const DARK_GREEN = "#e6d815";
 const LIGHT_GREEN = "#EAF7EF";
 
 export default function App() {
