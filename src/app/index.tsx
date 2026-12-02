@@ -5,15 +5,83 @@ import {
   Text,
   TouchableOpacity,
   View,
+  TextInput,
+  Alert,
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
+import { useState, useEffect } from "react";
 
 const GREEN = "#d7e607";
 const DARK_GREEN = "#e6d815";
 const LIGHT_GREEN = "#EAF7EF";
 
 export default function App() {
+
+  const [livros, setLivros] = useState([]);
+
+  useEffect(() => {
+    fetch("http://127.0.0.1:8000/livros")
+      .then(response => response.json())
+      .then(data => setLivros(data))
+      .catch(error => console.log("Erro:", error));
+  }, []);
+
+  const [mostrarFormulario, setMostrarFormulario] = useState(false);
+
+const [titulo, setTitulo] = useState("");
+const [autor, setAutor] = useState("");
+const [imagem, setImagem] = useState("");
+const [nota, setNota] = useState("5.0");
+
+
+  async function cadastrarLivro() {
+    if (!titulo.trim() || !autor.trim() || !imagem.trim()) {
+      Alert.alert("Atenção", "Preencha todos os campos!");
+      return;
+    }
+
+    try {
+      const resposta = await fetch("http://127.0.0.1:8000/livros", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          titulo,
+          autor,
+          imagem,
+          nota: Number(nota),
+          disponivel: true,
+        }),
+      });
+
+      if (!resposta.ok) {
+        throw new Error("Erro ao cadastrar livro");
+      }
+
+      Alert.alert("Sucesso", "Livro cadastrado!");
+
+      setTitulo("");
+      setAutor("");
+      setImagem("");
+      setNota("5.0");
+      setMostrarFormulario(false);
+
+      const atualizacao = await fetch("http://127.0.0.1:8000/livros");
+      const dados = await atualizacao.json();
+      setLivros(dados);
+
+    } catch (erro) {
+      console.log("Erro:", erro);
+      Alert.alert("Erro", "Não foi possível cadastrar o livro.");
+    }
+  }
+
+
   return (
+ 
+
+
     <SafeAreaView style={styles.safe}>
       <View style={styles.screen}>
         <ScrollView
@@ -59,7 +127,20 @@ export default function App() {
               style={styles.bannerImage}
             />
           </View>
+<TouchableOpacity
+  style={styles.bannerButton}
+  onPress={() => setMostrarFormulario(!mostrarFormulario)}
+>
+  <Text style={styles.bannerButtonText}>
+    {mostrarFormulario ? "Fechar cadastro" : "+ Cadastrar livro"}
+  </Text>
+</TouchableOpacity>
 
+{mostrarFormulario && (
+  <View style={{ marginBottom: 20 }}>
+    {/* Aqui entram os campos do formulário */}
+  </View>
+)}
           <View style={styles.sectionHeader}>
             <Text style={styles.sectionTitle}>Livros em destaque</Text>
             <Text style={styles.seeAll}>Ver todos</Text>
@@ -77,27 +158,16 @@ export default function App() {
             <Text style={styles.category}>Gestão</Text>
             <Text style={styles.category}>Inovação</Text>
           </ScrollView>
+{livros.map((livro) => (
+  <BookCard
+    key={livro.id}
+    image={livro.imagem}
+    title={livro.titulo}
+    author={livro.autor}
+    rating={String(livro.nota)}
+  />
+))}
 
-          <BookCard
-            image="https://m.media-amazon.com/images/P/B08M48DR48.01._SCLZZZZZZZ_SX500_.jpg"
-            title="Algoritimos Funcionais"
-            author="Edécio Fernando Iepsen"
-            rating="4.8"
-          />
-
-          <BookCard
-            image="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRMPoKz9slzVS2mN-olTFnZTEvcXIS4F6zHnu2RPdyvWA&s=10"
-            title="Entendendo algoritimos"
-            author="Erich Gamma"
-            rating="4.6"
-          />
-
-          <BookCard
-            image="https://s3.novatec.com.br/capas-ampliadas/capa-ampliada-9788575224854.jpg"
-            title="Linguagem C"
-            author="Ian Sommerville"
-            rating="4.7"
-          />
         </ScrollView>
 
         <View style={styles.bottomNav}>
